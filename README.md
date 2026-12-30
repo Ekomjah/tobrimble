@@ -64,5 +64,4 @@ npm run build   # static build in dist/ — host it anywhere static, incl. Brimb
 - `src/App.tsx` — thin one-page UI: paste/upload, region picker (defaults to Lagos `afr-west` —
   Render has no African region), grouped report, downloads for `brimble.toml` + `WARNINGS.md`.
 
-Roadmap: Docker Compose input, then maybe a CLI wrapper
-around the same core.
+Roadmap: maybe a CLI wrapper around the same core.

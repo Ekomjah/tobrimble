@@ -78,7 +78,21 @@
 
 .hero {
   padding: 44px 0 28px;
-  max-width: 720px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+/* The artwork's own rect is var(--bg), so it sits unframed on the page. */
+.hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .hero h1 {
@@ -598,6 +612,16 @@ details.report-group summary::-webkit-details-marker {
 @media (max-width: 1150px) {
   .foot-meta {
     display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-art {
+    max-width: 560px;
   }
 }
 

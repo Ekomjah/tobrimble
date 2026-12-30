@@ -179,14 +179,24 @@ export default function App() {
 
       <main className="page">
         <section className="hero">
-          <h1>
-            From <span className="mono">render.yaml</span> to <span className="mono">brimble.toml</span>.
-          </h1>
-          <p className="lede">
-            Paste a Render <code>render.yaml</code> or a Vercel <code>vercel.json</code> and get a Brimble <code>brimble.toml</code> back, checked
-            against Brimble's schema. The report lists what converted, what needs you, and what has no
-            Brimble equivalent. Nothing is dropped silently.
-          </p>
+          <div className="hero-copy">
+            <h1>
+              From <span className="mono">render.yaml</span> or <span className="mono">vercel.json</span> to{" "}
+              <span className="mono">brimble.toml</span>.
+            </h1>
+            <p className="lede">
+              Paste a Render <code>render.yaml</code> or a Vercel <code>vercel.json</code> and get a Brimble <code>brimble.toml</code> back, checked
+              against Brimble's schema. The report lists what converted, what needs you, and what has no
+              Brimble equivalent. Nothing is dropped silently.
+            </p>
+          </div>
+          <img
+            className="hero-art"
+            src="/hero.svg"
+            alt="Sketch of render.yaml and vercel.json files being converted into a brimble.toml file, with items flagged for review"
+            width={1200}
+            height={600}
+          />
         </section>
 
         <div className="workspace">
@@ -396,7 +406,6 @@ Paste your vercel.json here, drop a file, or hit “Load sample”.`
             </a>
             .
           </p>
-          <p className="fine">Render and Vercel inputs are supported. Docker Compose is next.</p>
         </div>
       </footer>
     </div>
