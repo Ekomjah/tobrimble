@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy, Download, Lock, Upload } from "lucide-react";
-import { convertRender, formatWarningsMd, REGIONS } from "./core";
+import { convertRender, convertVercel, formatWarningsMd, REGIONS } from "./core";
 import type { ConvertResult, ReportItem, ReportLevel } from "./core";
 import "./App.css";
 
@@ -28,6 +28,21 @@ databases:
     plan: 0.5c-1g
     diskSizeGB: 5
     connectionPool: pgbouncer
+`;
+
+const VERCEL_SAMPLE = `{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Frame-Options", "value": "DENY" }]
+    }
+  ],
+  "redirects": [{ "source": "/old", "destination": "/new" }]
+}
 `;
 
 const Mark = () => (
@@ -94,6 +109,9 @@ function ReportGroup({ level, items, openByDefault }: { level: ReportLevel; item
 export default function App() {
   const [input, setInput] = useState(SAMPLE);
   const [region, setRegion] = useState<string>("afr-west");
+  const [format, setFormat] = useState<"render" | "vercel">("render");
+  const [projectName, setProjectName] = useState("");
+  const sourceName = format === "render" ? "render.yaml" : "vercel.json";
   const [result, setResult] = useState<ConvertResult | null>(null);
   const [copied, setCopied] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -109,7 +127,22 @@ export default function App() {
 
   const run = () => {
     if (input.trim() === "") return;
-    setResult(convertRender(input, { region, sourceName: "render.yaml" }));
+    setResult(
+      format === "render"
+        ? convertRender(input, { region, sourceName })
+        : convertVercel(input, {
+            region,
+            sourceName,
+            serviceName: projectName.trim() === "" ? undefined : projectName.trim(),
+          }),
+    );
+    setCopied(false);
+  };
+
+  const switchFormat = (f: "render" | "vercel") => {
+    setFormat(f);
+    setInput(f === "vercel" ? VERCEL_SAMPLE : SAMPLE);
+    setResult(null);
     setCopied(false);
   };
 
@@ -158,7 +191,7 @@ export default function App() {
             From <span className="mono">render.yaml</span> to <span className="mono">brimble.toml</span>.
           </h1>
           <p className="lede">
-            Paste a Render <code>render.yaml</code> and get a Brimble <code>brimble.toml</code> back, checked
+            Paste a Render <code>render.yaml</code> or a Vercel <code>vercel.json</code> and get a Brimble <code>brimble.toml</code> back, checked
             against Brimble's schema. The report lists what converted, what needs you, and what has no
             Brimble equivalent. Nothing is dropped silently.
           </p>
@@ -180,9 +213,9 @@ export default function App() {
             }}
           >
             <div className="panel-head">
-              <span className="panel-title mono">render.yaml</span>
+              <span className="panel-title mono">{sourceName}</span>
               <span className="panel-actions">
-                <button type="button" className="btn-ghost" onClick={() => setInput(SAMPLE)}>
+                <button type="button" className="btn-ghost" onClick={() => { setInput(format === "vercel" ? VERCEL_SAMPLE : SAMPLE); setResult(null); }}>
                   Load sample
                 </button>
                 <button type="button" className="btn-ghost" onClick={() => fileRef.current?.click()}>
@@ -191,16 +224,49 @@ export default function App() {
                 <input
                   ref={fileRef}
                   type="file"
-                  accept=".yaml,.yml,text/yaml,text/plain"
+                  accept={format === "render" ? ".yaml,.yml,text/yaml,text/plain" : ".json,application/json"}
                   hidden
                   onChange={(e) => void onFile(e.target.files?.[0])}
                 />
               </span>
             </div>
+            <div className="format-tabs" role="tablist" aria-label="Input format">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={format === "render"}
+                className="format-tab"
+                onClick={() => switchFormat("render")}
+              >
+                Render
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={format === "vercel"}
+                className="format-tab"
+                onClick={() => switchFormat("vercel")}
+              >
+                Vercel
+              </button>
+            </div>
             <textarea
-              aria-label="Your render.yaml"
+              aria-label={`Your ${sourceName}`}
               spellCheck={false}
-              placeholder={"services:\n  - type: web\n    name: …\n\nPaste your render.yaml here, drop a file, or hit “Load sample”."}
+              placeholder={
+                format === "render"
+                  ? `services:
+  - type: web
+    name: …
+
+Paste your render.yaml here, drop a file, or hit “Load sample”.`
+                  : `{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}
+
+Paste your vercel.json here, drop a file, or hit “Load sample”.`
+              }
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
@@ -208,6 +274,19 @@ export default function App() {
               }}
             />
             <div className="panel-foot">
+              {format === "vercel" && (
+                <label className="region-picker">
+                  Name
+                  <input
+                    className="name-input"
+                    value={projectName}
+                    onChange={(e) => setProjectName(e.target.value)}
+                    placeholder="web"
+                    aria-label="Service name"
+                    spellCheck={false}
+                  />
+                </label>
+              )}
               <label className="region-picker">
                 Region
                 <select value={region} onChange={(e) => setRegion(e.target.value)} aria-label="Brimble region">
@@ -222,7 +301,7 @@ export default function App() {
                 {lineCount} lines · <kbd>⌘</kbd> + Enter
               </span>
               <button type="button" className="btn-primary" disabled={input.trim() === ""} onClick={run}>
-                Convert render.yaml <ArrowRight className="icon" />
+                {format === "render" ? "Convert render.yaml" : "Convert vercel.json"} <ArrowRight className="icon" />
               </button>
             </div>
           </section>
@@ -261,7 +340,7 @@ export default function App() {
                         <button
                           type="button"
                           className="btn-ghost"
-                          onClick={() => download("WARNINGS.md", formatWarningsMd(result, "render.yaml", region))}
+                          onClick={() => download("WARNINGS.md", formatWarningsMd(result, sourceName, region))}
                         >
                           <Download className="icon" /> Download WARNINGS.md
                         </button>
@@ -325,7 +404,7 @@ export default function App() {
             </a>
             .
           </p>
-          <p className="fine">Render input is currently supported. Docker Compose and Vercel are next.</p>
+          <p className="fine">Render and Vercel inputs are supported. Docker Compose is next.</p>
         </div>
       </footer>
     </div>

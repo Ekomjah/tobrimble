@@ -172,6 +172,46 @@
   justify-content: flex-end;
 }
 
+.format-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.format-tab {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+.format-tab:hover {
+  color: var(--ink);
+}
+
+.format-tab[aria-selected="true"] {
+  background: var(--surface);
+  border-color: var(--border-input);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.name-input {
+  width: 96px;
+  font-size: 13px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  min-width: 0;
+}
+
 .input-panel textarea {
   border: 0;
   outline: none;

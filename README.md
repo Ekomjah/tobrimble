@@ -1,6 +1,6 @@
 # Brimble Converter
 
-Convert a **Render `render.yaml`** into a Brimble **`brimble.toml`** — in your browser, for free.
+Convert a **Render `render.yaml`** or a **Vercel `vercel.json`** into a Brimble **`brimble.toml`** — in your browser, for free.
 [Try the sample conversion](#run-it) and read the report: everything converted, everything that needs you,
 and everything with no Brimble equivalent, named out loud instead of silently dropped.
 
@@ -24,6 +24,10 @@ from other platforms. This tool is the missing first step: paste a `render.yaml`
   `{{@…}}` references (which also link the service to its database);
   `sync: false`, `generateValue: true` and secret-looking values become **`secrets.required`
   names only** — values are never copied into the TOML or the report.
+- **Vercel projects** (`vercel.json`, static subset): `buildCommand`/`installCommand`/
+  `outputDirectory` → static service build; mappable `headers` (frame/nosniff/robots/hsts)
+  and domain-level `redirects`. Functions, crons, rewrites and path redirects become named
+  warnings — static sites have no runtime, edge functions or path router on Brimble.
 
 ## What it refuses to guess
 
@@ -60,5 +64,5 @@ npm run build   # static build in dist/ — host it anywhere static, incl. Brimb
 - `src/App.tsx` — thin one-page UI: paste/upload, region picker (defaults to Lagos `afr-west` —
   Render has no African region), grouped report, downloads for `brimble.toml` + `WARNINGS.md`.
 
-Roadmap: Docker Compose input, then `vercel.json` (static subset), then maybe a CLI wrapper
+Roadmap: Docker Compose input, then maybe a CLI wrapper
 around the same core.

@@ -1,12 +1,7 @@
 import { parse as parseYaml } from "yaml";
-import Ajv from "ajv";
-import schema from "./brimble.schema.json";
+import { validateModel } from "./schema";
 import { emitBrimbleToml, type BrimbleModel, type DatabaseModel, type Resources, type ServiceModel } from "./emit";
 import { regionLabel, type ConvertOptions, type ConvertResult, type ReportItem } from "./types";
-
-// strict:false — Brimble's schema uses format:"uri" etc. that we accept as-is.
-const ajv = new Ajv({ allErrors: true, strict: false });
-const validateModel = ajv.compile(schema as unknown as Record<string, unknown>);
 
 type Obj = Record<string, unknown>;
 

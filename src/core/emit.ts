@@ -41,7 +41,8 @@ export interface ServiceNetwork {
   public?: boolean;
   domains?: string[];
   maintenance?: boolean;
-  headers?: { frame?: string; nosniff?: boolean };
+  headers?: { frame?: string; nosniff?: boolean; robots?: string; hsts?: boolean };
+  redirects?: Record<string, { to: string; status: number }>;
 }
 
 export interface ServiceModel {
@@ -175,11 +176,19 @@ function emitService(name: string, s: ServiceModel, out: string[]): void {
     if (n.maintenance !== undefined) e.push(["maintenance", bool(n.maintenance)]);
     if (n.domains !== undefined) e.push(["domains", arr(n.domains)]);
     block("network", e);
-    if (n.headers && (n.headers.frame !== undefined || n.headers.nosniff !== undefined)) {
+    if (n.headers && (n.headers.frame !== undefined || n.headers.nosniff !== undefined || n.headers.robots !== undefined || n.headers.hsts !== undefined)) {
       const h: [string, string][] = [];
       if (n.headers.frame !== undefined) h.push(["frame", str(n.headers.frame)]);
       if (n.headers.nosniff !== undefined) h.push(["nosniff", bool(n.headers.nosniff)]);
+      if (n.headers.robots !== undefined) h.push(["robots", str(n.headers.robots)]);
+      if (n.headers.hsts !== undefined) h.push(["hsts", bool(n.headers.hsts)]);
       block("network.headers", h);
+    }
+    if (n.redirects && Object.keys(n.redirects).length > 0) {
+      out.push("", `[services.${name}.network.redirects]`);
+      for (const [domain, r] of Object.entries(n.redirects)) {
+        out.push(`${str(domain)} = { to = ${str(r.to)}, status = ${num(r.status)} }`);
+      }
     }
   }
 }
