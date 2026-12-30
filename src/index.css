@@ -1,0 +1,93 @@
+/*
+ * Brimble design tokens, sampled from brimble.io / paper.brimble.io /
+ * app.brimble.io (Dec 2026):
+ *  - ink #222528 (--brimble-black), surfaces #f6f8f7 (--brimble-light-gray)
+ *  - hairline borders, monochrome neutrals, dashboard blue #4879f8
+ *  - IBM Plex Sans UI, Lora display headings, JetBrains Mono code
+ *    (their product typeface ABC Marfa is proprietary; IBM Plex Sans
+ *    is their marketing face and closest match)
+ */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #222528;
+  --muted: #656a6d;
+  --faint: #9aa0a3;
+  --border: #e3e6e5;
+  --border-input: #d4d7e0;
+  --blue: #4879f8;
+  --blue-border: #3964d5;
+  --blue-hover: #3a6de4;
+  --code-bg: #1a1c1e;
+  --code-border: #2b2e33;
+  --code-ink: #e8e8e8;
+  --amber-bg: #fdf3e0;
+  --amber-ink: #7a5c00;
+  --amber-border: #eedcae;
+  --red-bg: #fdeeee;
+  --red-ink: #b42318;
+  --red-border: #f3c6c0;
+  --green-bg: #e9f5ee;
+  --green-ink: #146c43;
+  --green-border: #c2e7d2;
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --shadow-panel: 0px 0.646px 1.292px rgba(18, 18, 23, 0.05), 0px 1px 2px rgba(18, 18, 23, 0.04);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdc9 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9cdc9;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
