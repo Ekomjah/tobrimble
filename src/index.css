@@ -1,25 +1,28 @@
 /*
- * Brimble design tokens, sampled from brimble.io / paper.brimble.io /
- * app.brimble.io (Dec 2026):
- *  - ink #222528 (--brimble-black), surfaces #f6f8f7 (--brimble-light-gray)
- *  - hairline borders, monochrome neutrals, dashboard blue #4879f8
- *  - IBM Plex Sans UI, Lora display headings, JetBrains Mono code
- *    (their product typeface ABC Marfa is proprietary; IBM Plex Sans
- *    is their marketing face and closest match)
+ * Brimble brand tokens, from https://www.brimble.io/branding (Dec 2026):
+ *  - Brimble Blue #006FFF: primary — the icon, links, calls to action
+ *  - Ink #141414: the full logo on light backgrounds
+ *  - Charcoal #222528: body text and dark surfaces
+ *  - Surface #F5F7F7: page backgrounds; White #FFFFFF: text on blue/charcoal
+ *  - Hairline borders and monochrome neutrals between them
+ *  - Lora Italic headings, IBM Plex Sans body/UI, IBM Plex Mono code/labels
+ * --blue-hover / --blue-border / --blue-text are darker shades of Brimble
+ * Blue: white on #006FFF is 4.45:1, these keep text and states at AA.
  */
 :root {
-  --bg: #f6f8f7;
+  --bg: #f5f7f7;
   --surface: #ffffff;
   --ink: #222528;
   --muted: #656a6d;
   --faint: #9aa0a3;
   --border: #e3e6e5;
   --border-input: #d4d7e0;
-  --blue: #4879f8;
-  --blue-border: #3964d5;
-  --blue-hover: #3a6de4;
-  --code-bg: #1a1c1e;
-  --code-border: #2b2e33;
+  --blue: #006fff;
+  --blue-text: #005bd1;
+  --blue-border: #0058ce;
+  --blue-hover: #005bd1;
+  --code-bg: #222528;
+  --code-border: #33373b;
   --code-ink: #e8e8e8;
   --amber-bg: #fdf3e0;
   --amber-ink: #7a5c00;
@@ -73,7 +76,7 @@ body {
 code,
 pre,
 .mono {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 a {

@@ -45,14 +45,6 @@ const VERCEL_SAMPLE = `{
 }
 `;
 
-const Mark = () => (
-  <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M7 4h18v4.8L19.6 16l5.4 7.2V28H7v-4.8l5.4-7.2L7 8.8V4z" fill="currentColor" />
-  </svg>
-);
-
-
-
 function download(name: string, content: string) {
   const url = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
   const a = document.createElement("a");
@@ -167,7 +159,7 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">
-            <Mark />
+            <img className="brand-mark" src="/brimble-logo.svg" alt="" width={22} height={22} />
             <span className="brand-name">Brimble Converter</span>
             <span className="badge">Independent tool</span>
           </div>

@@ -18,10 +18,11 @@
   gap: 16px;
 }
 
+/* Gap = half the 22px mark's height: Brimble's logo clear-space rule. */
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
 }
 
 .brand-mark {
@@ -82,6 +83,7 @@
 
 .hero h1 {
   font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-weight: 500;
   font-size: clamp(34px, 4.5vw, 44px);
   line-height: 1.12;
@@ -90,7 +92,8 @@
 }
 
 .hero h1 .mono {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-style: normal;
   font-size: 0.82em;
   letter-spacing: -0.03em;
 }
@@ -146,7 +149,7 @@
 
 .input-panel.drag-over {
   border-color: var(--blue);
-  background: #f4f8ff;
+  background: #ebf4ff;
 }
 
 .panel-head {
@@ -218,7 +221,7 @@
   resize: vertical;
   min-height: 416px;
   padding: 16px 18px;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 13px;
   line-height: 1.65;
   background: transparent;
@@ -287,7 +290,7 @@
 }
 
 .foot-meta kbd {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   border: 1px solid var(--border);
   border-bottom-width: 2px;
@@ -362,6 +365,7 @@
 
 .empty-state h2 {
   font-family: "Lora", Georgia, serif;
+  font-style: italic;
   font-weight: 500;
   font-size: 20px;
   letter-spacing: -0.015em;
@@ -444,7 +448,7 @@ details.report-group summary::-webkit-details-marker {
 }
 
 .count {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   font-weight: 400;
   color: var(--faint);
@@ -586,6 +590,7 @@ details.report-group summary::-webkit-details-marker {
 }
 
 .footer a {
+  color: var(--blue-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
